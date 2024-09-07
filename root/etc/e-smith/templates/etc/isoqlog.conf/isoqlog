@@ -1,0 +1,48 @@
+#isoqlog 2.1 Configuration file
+
+logtype = "qmail-multilog" #log type qmai-multilog, qmail-syslog, sendmail, postfix
+logstore = "/var/log/qmail" #
+domainsfile = "/etc/isoqlog.domains" #
+outputdir = "/var/lib/qmailtools/isoqlog/htdocs" #html outpur directory
+htmldir = "/usr/share/isoqlog/htmltemp"
+langfile = "/usr/share/isoqlog/lang/english"
+
+{
+    use esmith::config;
+    use esmith::db;
+    my $lang = $sysconfig{'Language'} || 'en_EN'; 
+    my $langfile='english';
+    $langfile= 'french' if $lang=~ m/^fr/i;
+    $langfile= 'italian' if $lang=~ m/^it/i;
+    $langfile= 'bulgarian' if $lang=~ m/^bg/i;
+    $langfile= 'czech' if $lang=~ m/^cz/i;
+    $langfile= 'danish' if $lang=~ m/^da/i;
+    $langfile= 'dutch' if $lang=~ m/^nl/i;
+    $langfile= 'finnish' if $lang=~ m/^fi/i;
+    $langfile= 'german' if $lang=~ m/^de/i;
+    $langfile= 'norwegian' if $lang=~ m/^no/i;
+    $langfile= 'polish' if $lang=~ m/^pl/i;
+    $langfile= 'portuguese' if $lang=~ m/^pt/i;
+    $langfile= 'romana' if $lang=~ m/^ro/i;
+    $langfile= 'russian' if $lang=~ m/^ru/i;
+    $langfile= 'spanish' if $lang=~ m/^es/i;
+    $langfile= 'swedish' if $lang=~ m/^se/i;
+    $langfile= 'turkish' if $lang=~ m/^tr/i;
+    
+    
+    $OUT .= "langfile = \"/usr/share/isoqlog/lang/$langfile\"\n";
+
+    my $system  = $SystemName || '';
+    
+    $OUT .= "hostname = \"$system\"\n";
+    $OUT .= "\n";
+
+    
+}
+maxsender = 100
+maxreceiver = 100
+maxtotal    = 100
+
+
+
+maxbyte     = 100

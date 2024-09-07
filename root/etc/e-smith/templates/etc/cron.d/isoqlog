@@ -1,0 +1,5 @@
+SHELL=/bin/sh
+MAILTO=root
+
+58 * * * * root  /usr/bin/isoqlog -f /etc/isoqlog.conf 2>&1 > /dev/null
+
