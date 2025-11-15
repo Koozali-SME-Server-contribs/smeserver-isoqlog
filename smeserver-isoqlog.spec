@@ -2,7 +2,7 @@ Summary: Isoqlog on SME
 %define name smeserver-isoqlog
 Name: %{name}
 %define version 2.2.1
-%define release 9
+%define release 10
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -20,6 +20,9 @@ BuildRequires: smeserver-devtools
 AutoReqProv: no
 
 %changelog
+* Fri Nov 14 2025 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-10.sme
+- configure for postfix
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.2.1-9.sme
 - Fix e-smith references in smeserver-isoqlog [SME: 12732]
 

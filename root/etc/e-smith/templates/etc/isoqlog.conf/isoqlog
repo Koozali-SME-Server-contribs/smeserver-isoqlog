@@ -1,11 +1,10 @@
 #isoqlog 2.1 Configuration file
 
-logtype = "qmail-multilog" #log type qmai-multilog, qmail-syslog, sendmail, postfix
-logstore = "/var/log/qmail" #
-domainsfile = "/etc/isoqlog.domains" #
+logtype = "postfix" #log type qmai-multilog, qmail-syslog, sendmail, postfix
+logstore	= "/var/log/mailllog"
+domainsfile = "/etc/isoqlog.domains"
 outputdir = "/var/lib/qmailtools/isoqlog/htdocs" #html outpur directory
 htmldir = "/usr/share/isoqlog/htmltemp"
-langfile = "/usr/share/isoqlog/lang/english"
 
 {
     use esmith::config;
