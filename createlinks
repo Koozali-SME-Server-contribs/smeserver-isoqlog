@@ -4,41 +4,30 @@
 # and for links from named "events" directories into the "actions" directory
 use esmith::Build::CreateLinks  qw(:all);
 
-# Start and stop links
-
+# restart link
+event_services("isoqlog-conf", , qw(httpd-e-smith reload-or-restart));
 
 # Events links
-templates2events("/etc/httpd/isoqlog-conf/httpd.conf", qw(bootstrap-console-save conf-userpanel domain-modify domain-create));
-templates2events("/etc/isoqlog.domains", qw(bootstrap-console-save conf-userpanel domain-modify domain-create));
-templates2events("/etc/isoqlog.conf", qw(bootstrap-console-save conf-userpanel domain-modify domain-create));
-
-safe_symlink("sigusr1", "root/etc/e-smith/events/conf-userpanel/services2adjust/httpd-isoqlog");
-safe_symlink("sigusr1", "root/etc/e-smith/events/domain-modify/services2adjust/httpd-isoqlog");
-safe_symlink("sigusr1", "root/etc/e-smith/events/logrotate/services2adjust/httpd-isoqlog");
+templates2events("/etc/cron.d/isoqlog","isoqlog-conf");
+templates2events("/etc/httpd/conf/httpd.conf","isoqlog-conf");
+templates2events("/etc/isoqlog.domains", qw(bootstrap-console-save conf-userpanel domain-modify domain-create isoqlog-conf));
+templates2events("/etc/isoqlog.conf", qw(bootstrap-console-save conf-userpanel domain-modify domain-create isoqlog-conf));
 
 
 my $event="smeserver-isoqlog-update";
 event_services($event, qw(
-    httpd-isoqlog reload-or-restart
     httpd-e-smith reload-or-restart
 ));
+templates2events("/etc/cron.d/isoqlog",$event);
 templates2events("/etc/httpd/conf/httpd.conf",$event);
-templates2events("/etc/httpd/isoqlog-conf/httpd.conf",$event);
 templates2events("/etc/isoqlog.domains",$event);
 templates2events("/etc/isoqlog.conf",$event);
 
 event_actions($event, qw(
    systemd-default 88
    systemd-reload  89
+   isoqlog 50
 ));
-
-#--------------------------------------------------
-# functions for manager panel
-#--------------------------------------------------
-my $panel = "manager";
-
-panel_link("Isoqlog", $panel);
-
 
 #backup
 use esmith::Build::Backup qw(:all);

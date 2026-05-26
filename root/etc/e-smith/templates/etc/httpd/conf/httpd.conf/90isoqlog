@@ -1,0 +1,8 @@
+
+Alias /isoqlog /var/lib/qmailtools/isoqlog/htdocs
+
+# Main access allowed for valid user
+<Directory /var/lib/qmailtools/isoqlog/htdocs>
+        Options FollowSymLinks
+        AllowOverride None
+</Directory>

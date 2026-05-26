@@ -1,26 +1,13 @@
 {
-    use esmith::config;
-    use esmith::db;
+    use esmith::DomainsDB;
+    my @domains;
+    push @domains, $DomainName if $DomainName;
 
-    my $domain  = $DomainName || '';
-    $OUT .= "$domain\n";
-    my $a; my $b;
-    
-    system("/bin/cat /home/e-smith/db/domains |/bin/grep domain > /tmp/vdomains");# == 0
-	#or die ("Error writing /tmp/vdomains\n");
-    
-    #list of virtual domains
-    if ( -s "/tmp/vdomains" )
+    my $ddb = esmith::DomainsDB->open_ro or die "Couldn't open DomainsDB\n";
+    # original script did not filter type=>domain, but rather /.*domain.*/
+    foreach my $domain ( $ddb->get_all() )
     {
-      open (INF,"/tmp/vdomains")
-      or die ("can't open vdomains to read: $1. ");
-
-      while (<INF>)
-      {
-           #take each line, split by =
-           ($a,$b) = split(/\=/, $_);
-            $OUT .= "$a\n";
-      }
-    }    
-
+       push @domains, $domain->key;
+    }
+    $OUT = join "\n", @domains;
 }

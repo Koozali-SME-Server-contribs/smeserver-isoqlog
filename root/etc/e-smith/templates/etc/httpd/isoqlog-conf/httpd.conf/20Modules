@@ -60,24 +60,13 @@ foreach (qw(
     $OUT .= "LoadModule ${_}_module modules/mod_${_}.so\n";
 }
 
-if (exists $php{status} and $php{status} eq "enabled"){
-        if ( -r "/usr/lib/httpd/modules/libphp74.so" || -r "/usr/lib64/httpd/modules/libphp74.so" ){
-        $OUT .= "LoadModule php7_module modules/libphp74.so\n"; } 
-}
+#if (exists $php{status} and $php{status} eq "enabled"){
+#        if ( -r "/usr/lib/httpd/modules/libphp74.so" || -r "/usr/lib64/httpd/modules/libphp74.so" ){
+#        $OUT .= "LoadModule php7_module modules/libphp74.so\n"; } 
+#}
 
 
 $OUT .=<<"HERE";
-
-<IfModule mod_php4.c>
-    AddIcon /icons/php4.gif .php3 .php4 .php .phtml
-    AddIcon /icons/phps.gif .phps
-</IfModule>
-
-<IfModule mod_php5.c>
-    AddIcon /icons/php5.gif .php3 .php4 .php5 .php .phtml
-    AddIcon /icons/phps.gif .phps
-</IfModule>
-
 
 PidFile /var/run/httpd-isoqlog.pid
 ScoreBoardFile /var/run/httpd-isoqlog.scoreboard

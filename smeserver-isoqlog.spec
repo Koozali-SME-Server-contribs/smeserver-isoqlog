@@ -2,7 +2,7 @@ Summary: Isoqlog on SME
 %define name smeserver-isoqlog
 Name: %{name}
 %define version 2.2.1
-%define release 11
+%define release 12
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -20,6 +20,13 @@ BuildRequires: smeserver-devtools
 AutoReqProv: no
 
 %changelog
+* Tue May 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-12.sme
+- remove http-isoqlog service
+- remove old panel 
+- create sm2 panel
+- central auth with auth tkt
+- rewrite /etc/isoqlog.domains template 
+
 * Mon May 25 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-11.sme
 - redirection and few apache issues
 
