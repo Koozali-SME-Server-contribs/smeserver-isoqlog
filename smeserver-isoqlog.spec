@@ -2,7 +2,7 @@ Summary: Isoqlog on SME
 %define name smeserver-isoqlog
 Name: %{name}
 %define version 2.2.1
-%define release 10
+%define release 11
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -20,6 +20,9 @@ BuildRequires: smeserver-devtools
 AutoReqProv: no
 
 %changelog
+* Mon May 25 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-11.sme
+- redirection and few apache issues
+
 * Fri Nov 14 2025 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-10.sme
 - configure for postfix
 

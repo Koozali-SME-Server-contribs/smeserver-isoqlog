@@ -18,6 +18,7 @@ Alias /isoqlog /var/lib/qmailtools/isoqlog/htdocs
         AuthName "Isoqlog Admin"
         AuthType Basic
         TKTAuthLoginURL /server-common/cgi-bin/login
+        TKTAuthIgnoreIP on
 	<RequireAll>
           Require user admin {getUsersList("isoqlog");}
           Require ip 127.0.0.1

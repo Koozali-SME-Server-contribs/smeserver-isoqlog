@@ -10,6 +10,7 @@
             $OUT .= "    RewriteRule ^/isoqlog(/.*|\$)    https://%{HTTP_HOST}/isoqlog\$1 [L,R]\n";
         }
         else{
+            $OUT .= '    RewriteRule ^/isoqlog$ https://%{HTTP_HOST}/isoqlog/ [R=301,L]'."\n";
             $OUT .= "    ProxyPass /isoqlog http://127.0.0.1:${'httpd-isoqlog'}{TCPPort}/isoqlog\n";
             $OUT .= "    ProxyPassReverse /isoqlog http://127.0.0.1:${'httpd-isoqlog'}{TCPPort}/isoqlog\n";
         }

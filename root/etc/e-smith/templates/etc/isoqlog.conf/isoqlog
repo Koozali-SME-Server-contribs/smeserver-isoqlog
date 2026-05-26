@@ -1,7 +1,7 @@
 #isoqlog 2.1 Configuration file
 
 logtype = "postfix" #log type qmai-multilog, qmail-syslog, sendmail, postfix
-logstore	= "/var/log/mailllog"
+logstore	= "/var/log/maillog"
 domainsfile = "/etc/isoqlog.domains"
 outputdir = "/var/lib/qmailtools/isoqlog/htdocs" #html outpur directory
 htmldir = "/usr/share/isoqlog/htmltemp"

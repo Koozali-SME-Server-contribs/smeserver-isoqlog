@@ -61,11 +61,8 @@ foreach (qw(
 }
 
 if (exists $php{status} and $php{status} eq "enabled"){
-        my $modphp = '4';
-        if ( -r "/usr/lib/httpd/modules/libphp5.so" || -r "/usr/lib64/httpd/modules/libphp5.so" ){
-                $modphp = '5';
-        }
-        $OUT .= "LoadModule php".$modphp."_module modules/libphp".$modphp.".so\n";
+        if ( -r "/usr/lib/httpd/modules/libphp74.so" || -r "/usr/lib64/httpd/modules/libphp74.so" ){
+        $OUT .= "LoadModule php7_module modules/libphp74.so\n"; } 
 }
 
 
