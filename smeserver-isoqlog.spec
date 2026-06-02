@@ -2,7 +2,7 @@ Summary: Isoqlog on SME
 %define name smeserver-isoqlog
 Name: %{name}
 %define version 2.2.1
-%define release 13
+%define release 14
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -20,7 +20,7 @@ BuildRequires: smeserver-devtools
 AutoReqProv: no
 
 %changelog
-* Tue Jun 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-13.sme
+* Tue Jun 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-14.sme
 - cleanup spec file
 
 * Tue May 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-12.sme
