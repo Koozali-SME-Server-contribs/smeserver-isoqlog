@@ -2,7 +2,7 @@ Summary: Isoqlog on SME
 %define name smeserver-isoqlog
 Name: %{name}
 %define version 2.2.1
-%define release 12
+%define release 13
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -12,14 +12,17 @@ Source: %{name}-%{version}.tar.xz
 Packager: Peter Schubert <psc@@s-a-c-o.de>
 BuildRoot: /var/tmp/%{name}-%{version}-buildroot
 BuildArchitectures: noarch
-Requires: smeserver-release => 10.0
-Requires: smeserver-apache >= 2.6.0-19
+Requires: smeserver-release => 11
+Requires: smeserver-apache >= 11
 Requires: isoqlog => 2.2.1
 BuildRequires: smeserver-devtools
 
 AutoReqProv: no
 
 %changelog
+* Tue Jun 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-13.sme
+- cleanup spec file
+
 * Tue May 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.2.1-12.sme
 - remove http-isoqlog service
 - remove old panel 
@@ -99,14 +102,7 @@ perl createlinks
 
 %install
 rm -rf $RPM_BUILD_ROOT
-#(cd root   ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
-#rm -f %{name}-%{version}-filelist
-#/sbin/e-smith/genfilelist $RPM_BUILD_ROOT > %{name}-%{version}-filelist
-#echo "%doc COPYING"          >> %{name}-%{version}-filelist
-
 %{__mkdir_p} $RPM_BUILD_ROOT/var/lib/php/isoqlog-session
-
-
 (cd root   ; /usr/bin/find . -depth -print | /bin/cpio -dump $RPM_BUILD_ROOT)
 /bin/rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
@@ -120,20 +116,10 @@ rm -rf $RPM_BUILD_ROOT
 /sbin/e-smith/create-system-user isoqlog 545 'Isoqlog User' /var/lib/qmailtools/isoqlog/htdocs/ /bin/false >& /dev/null || :
 
 %preun
-# Disable services, and stop them
-if [ $1 = 0 ]; then # Uninstall only, not upgrade
-        db configuration setprop httpd-isoqlog status disabled >& /dev/null || :
-	/sbin/e-smith/signal-event isoqlog-conf
-        sv d /service/httpd-isoqlog
-fi
-
-true
 
 %post
-/usr/bin/isoqlog -f /etc/isoqlog.conf 1>/dev/null 2>/dev/null
 
 %postun
-rm -f /etc/httpd/conf.d/isoqlog.conf
 
 
 %files -f %{name}-%{version}-filelist
